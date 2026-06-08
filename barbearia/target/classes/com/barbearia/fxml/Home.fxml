@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.barbearia.controller.HomeController"
+      styleClass="screen-container" spacing="16" style="-fx-padding:24;">
+
+    <VBox styleClass="card" spacing="6">
+        <Label text="Bem vindo," styleClass="welcome-title"/>
+        <Label fx:id="labelDatetime" styleClass="welcome-datetime"/>
+    </VBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <ComboBox fx:id="comboMes" styleClass="combo-small" prefWidth="90"/>
+                <ComboBox fx:id="comboAno" styleClass="combo-small" prefWidth="80"/>
+            </HBox>
+            <GridPane fx:id="calendarGrid" hgap="2" vgap="2"/>
+        </VBox>
+        <VBox styleClass="card-blue" HBox.hgrow="ALWAYS" spacing="8" prefWidth="250">
+            <Label text="📋  Próximas reservas" styleClass="reservas-title"/>
+            <ListView fx:id="listReservas" styleClass="reservas-list" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </HBox>
+</VBox>

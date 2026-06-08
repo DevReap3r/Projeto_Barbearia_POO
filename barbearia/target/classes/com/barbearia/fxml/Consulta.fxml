@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.barbearia.controller.ConsultaController"
+      styleClass="screen-container" spacing="14" style="-fx-padding:24;">
+
+    <Label text="Consulta Avançada de Reservas" styleClass="page-title"/>
+
+    <!-- Filtros avançados -->
+    <VBox styleClass="card" spacing="12">
+        <Label text="Filtros" styleClass="field-label" style="-fx-font-weight:bold; -fx-font-size:14px;"/>
+        <HBox spacing="12">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Cliente" styleClass="field-label"/>
+                <TextField fx:id="filtCliente" promptText="Nome do cliente..." styleClass="filter-field"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Funcionário" styleClass="field-label"/>
+                <TextField fx:id="filtFuncionario" promptText="Nome do funcionário..." styleClass="filter-field"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Serviço" styleClass="field-label"/>
+                <TextField fx:id="filtServico" promptText="Nome do serviço..." styleClass="filter-field"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="160">
+                <Label text="Data a partir de" styleClass="field-label"/>
+                <TextField fx:id="filtData" promptText="AAAA-MM-DD" styleClass="filter-field"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="130">
+                <Label text="Status" styleClass="field-label"/>
+                <ComboBox fx:id="filtStatus" styleClass="field-combo" prefWidth="130"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="🔍  Consultar" styleClass="btn-primary" onAction="#handleConsultar"/>
+            <Button text="✖  Limpar Filtros" styleClass="btn-edit" onAction="#handleLimpar"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="labelTotal" styleClass="welcome-datetime"/>
+        </HBox>
+    </VBox>
+
+    <!-- Tabela de resultados -->
+    <TableView fx:id="tableConsulta" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId"          text="ID"          prefWidth="50"/>
+            <TableColumn fx:id="colCliente"     text="Cliente"     prefWidth="140"/>
+            <TableColumn fx:id="colFuncionario" text="Funcionário" prefWidth="120"/>
+            <TableColumn fx:id="colServico"     text="Serviço"     prefWidth="140"/>
+            <TableColumn fx:id="colValor"       text="Valor"       prefWidth="90"/>
+            <TableColumn fx:id="colData"        text="Data"        prefWidth="100"/>
+            <TableColumn fx:id="colHora"        text="Hora"        prefWidth="70"/>
+            <TableColumn fx:id="colStatus"      text="Status"      prefWidth="100"/>
+            <TableColumn fx:id="colObs"         text="Observação"  prefWidth="150"/>
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+</VBox>

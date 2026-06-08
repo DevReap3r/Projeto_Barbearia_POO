@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.barbearia.controller.ProdutosController"
+      styleClass="screen-container" spacing="14" style="-fx-padding:24;">
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Produtos" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+        <Label text="(armazenado em coleção — sem banco de dados)" styleClass="welcome-datetime"/>
+    </HBox>
+
+    <!-- Formulário -->
+    <VBox styleClass="card" spacing="12">
+        <HBox spacing="12">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Nome *" styleClass="field-label"/>
+                <TextField fx:id="fieldNome" promptText="Nome do produto" styleClass="field-input"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Marca *" styleClass="field-label"/>
+                <TextField fx:id="fieldMarca" promptText="Marca" styleClass="field-input"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Categoria *" styleClass="field-label"/>
+                <TextField fx:id="fieldCategoria" promptText="ex: Shampoo" styleClass="field-input"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="110">
+                <Label text="Preço (R$) *" styleClass="field-label"/>
+                <TextField fx:id="fieldPreco" promptText="0,00" styleClass="field-input"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="90">
+                <Label text="Qtd *" styleClass="field-label"/>
+                <TextField fx:id="fieldQtd" promptText="0" styleClass="field-input"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="8">
+            <Button text="💾  Salvar"  styleClass="btn-primary" onAction="#handleSalvar"/>
+            <Button text="🗑  Excluir" styleClass="btn-delete"  onAction="#handleExcluir"/>
+            <Button text="✖  Limpar"  styleClass="btn-edit"    onAction="#handleLimpar"/>
+        </HBox>
+    </VBox>
+
+    <!-- Pesquisa -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="fieldPesquisa" promptText="🔍  Pesquisar..." styleClass="filter-field" HBox.hgrow="ALWAYS"/>
+        <Button text="Pesquisar" styleClass="btn-primary" onAction="#handlePesquisar"/>
+        <Button text="Todos"     styleClass="btn-edit"    onAction="#handleTodos"/>
+    </HBox>
+
+    <TableView fx:id="tableProdutos" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId"        text="ID"        prefWidth="50"/>
+            <TableColumn fx:id="colNome"      text="Nome"      prefWidth="180"/>
+            <TableColumn fx:id="colMarca"     text="Marca"     prefWidth="120"/>
+            <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="120"/>
+            <TableColumn fx:id="colPreco"     text="Preço"     prefWidth="100"/>
+            <TableColumn fx:id="colQtd"       text="Qtd"       prefWidth="70"/>
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+</VBox>

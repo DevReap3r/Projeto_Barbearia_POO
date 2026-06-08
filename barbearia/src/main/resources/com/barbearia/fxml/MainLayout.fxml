@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.barbearia.controller.MainLayoutController"
+            prefWidth="1020" prefHeight="660" styleClass="root-pane">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="200">
+            <Label text="GBR Barbearia" styleClass="sidebar-logo"/>
+            <Button fx:id="btnHome"          text="🏠  Home"          styleClass="nav-btn,nav-active" maxWidth="Infinity" onAction="#navHome"/>
+            <Button fx:id="btnReservas"      text="📅  Reservas"      styleClass="nav-btn"            maxWidth="Infinity" onAction="#navReservas"/>
+            <Button fx:id="btnClientes"      text="👤  Clientes"      styleClass="nav-btn"            maxWidth="Infinity" onAction="#navClientes"/>
+            <Button fx:id="btnFuncionarios"  text="👥  Funcionários"  styleClass="nav-btn"            maxWidth="Infinity" onAction="#navFuncionarios"/>
+            <Button fx:id="btnServicos"      text="✂  Serviços"       styleClass="nav-btn"            maxWidth="Infinity" onAction="#navServicos"/>
+            <Button fx:id="btnProdutos"      text="📦  Produtos"      styleClass="nav-btn"            maxWidth="Infinity" onAction="#navProdutos"/>
+            <Button fx:id="btnConsulta"      text="🔍  Consulta"      styleClass="nav-btn"            maxWidth="Infinity" onAction="#navConsulta"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Hyperlink text="Sair" styleClass="sidebar-sair" onAction="#handleSair">
+                <VBox.margin><Insets bottom="12" left="16"/></VBox.margin>
+            </Hyperlink>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+</BorderPane>

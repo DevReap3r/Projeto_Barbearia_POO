@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.barbearia.controller.ReservasController"
+      styleClass="screen-container" spacing="14" style="-fx-padding:24;">
+
+    <Label text="Reservas" styleClass="page-title"/>
+
+    <!-- Formulário -->
+    <VBox styleClass="card" spacing="12">
+        <HBox spacing="12">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Cliente *" styleClass="field-label"/>
+                <ComboBox fx:id="comboCliente" styleClass="field-combo" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Funcionário *" styleClass="field-label"/>
+                <ComboBox fx:id="comboFuncionario" styleClass="field-combo" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Serviço *" styleClass="field-label"/>
+                <ComboBox fx:id="comboServico" styleClass="field-combo" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="12">
+            <VBox spacing="4" prefWidth="180">
+                <Label text="Data *" styleClass="field-label"/>
+                <DatePicker fx:id="fieldData" promptText="Selecione a data" styleClass="field-input" prefWidth="180"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="130">
+                <Label text="Hora *" styleClass="field-label"/>
+                <ComboBox fx:id="comboHora" styleClass="field-combo" prefWidth="130"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="140">
+                <Label text="Status" styleClass="field-label"/>
+                <ComboBox fx:id="comboStatus" styleClass="field-combo" prefWidth="140"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Observação" styleClass="field-label"/>
+                <TextField fx:id="fieldObs" promptText="Opcional" styleClass="field-input"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="8">
+            <Button text="💾  Salvar"  styleClass="btn-primary" onAction="#handleSalvar"/>
+            <Button text="🗑  Excluir" styleClass="btn-delete"  onAction="#handleExcluir"/>
+            <Button text="✖  Limpar"  styleClass="btn-edit"    onAction="#handleLimpar"/>
+        </HBox>
+    </VBox>
+
+    <!-- Pesquisa -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="fieldPesquisa" promptText="🔍  Pesquisar por cliente..." styleClass="filter-field" HBox.hgrow="ALWAYS"/>
+        <Button text="Pesquisar" styleClass="btn-primary" onAction="#handlePesquisar"/>
+        <Button text="Todos"     styleClass="btn-edit"    onAction="#handleTodos"/>
+    </HBox>
+
+    <TableView fx:id="tableReservas" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId"          text="ID"          prefWidth="50"/>
+            <TableColumn fx:id="colCliente"     text="Cliente"     prefWidth="140"/>
+            <TableColumn fx:id="colFuncionario" text="Funcionário" prefWidth="120"/>
+            <TableColumn fx:id="colServico"     text="Serviço"     prefWidth="140"/>
+            <TableColumn fx:id="colData"        text="Data"        prefWidth="100"/>
+            <TableColumn fx:id="colHora"        text="Hora"        prefWidth="70"/>
+            <TableColumn fx:id="colStatus"      text="Status"      prefWidth="100"/>
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+</VBox>
